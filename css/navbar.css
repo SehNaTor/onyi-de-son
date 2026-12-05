@@ -14,13 +14,12 @@
   left: 0;
   width: 100%;
   height: var(--header-height);
-  background-color: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
   border-bottom: 1px solid rgba(0, 0, 0, 0.04);
   z-index: var(--z-sticky);
-  transition: height var(--duration-base) var(--ease-standard),
-    background-color var(--duration-base) var(--ease-standard),
+  transition: background-color var(--duration-base) var(--ease-standard),
     box-shadow var(--duration-slow) var(--ease-standard),
     border-color var(--duration-base) var(--ease-standard);
   display: flex;
@@ -28,12 +27,27 @@
 }
 
 .header.is-scrolled {
-  height: var(--header-height-scrolled);
   background-color: rgba(255, 255, 255, 0.96);
   border-bottom-color: transparent;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
     0 4px 24px rgba(0, 0, 0, 0.06),
     0 0 0 1px rgba(184, 134, 11, 0.03);
+}
+
+@media (min-width: 1024px) {
+  .header {
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition: height var(--duration-base) var(--ease-standard),
+      background-color var(--duration-base) var(--ease-standard),
+      box-shadow var(--duration-slow) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard);
+  }
+
+  .header.is-scrolled {
+    height: var(--header-height-scrolled);
+  }
 }
 
 /* ==========================================================================
@@ -509,6 +523,8 @@
      to eliminate the white space gap when the menu opens */
   padding: var(--space-6) clamp(var(--space-6), 5vw, var(--space-10)) var(--space-8);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   border-left: 3px solid var(--color-accent);
   box-shadow: -20px 0 60px rgba(0, 0, 0, 0.1);
 }

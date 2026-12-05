@@ -23,15 +23,32 @@ html {
 }
 
 /*
- * Smooth scrolling only during focus-based navigation (keyboard, anchor links).
- * Applying scroll-behavior: smooth globally on html causes the browser's
- * scroll-anchoring corrections (triggered by mobile address bar layout shifts)
- * to animate visibly, producing a "rubber-band" snap-back effect on mobile.
+ * Smooth scrolling only during focus-based navigation when Lenis is NOT active.
+ * When Lenis is active (html.lenis), force scroll-behavior: auto so native CSS
+ * smooth scrolling never fights Lenis's requestAnimationFrame interpolation.
  */
 @media (prefers-reduced-motion: no-preference) {
-  html:focus-within {
+  html:not(.lenis):focus-within {
     scroll-behavior: smooth;
   }
+}
+
+/* Official Lenis container & state rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 /* Ensure anchor links are not hidden under the sticky navbar */
@@ -45,8 +62,8 @@ body {
   background-color: var(--color-background);
   line-height: var(--line-height-base);
   min-height: 100vh;
-  min-height: 100dvh;
-  /* Modern mobile-safe fallback */
+  min-height: 100svh;
+  /* Constant small viewport height prevents mobile address-bar layout shifts */
   overflow-x: clip;
   /* Clips overflow without creating a scroll container (avoids iOS Safari scroll interference) */
   text-rendering: optimizeSpeed;

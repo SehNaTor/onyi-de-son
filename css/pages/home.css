@@ -256,6 +256,9 @@
   /* The wrapper sizes itself to 100% of the parent to prevent overflow */
   width: 100%;
   max-width: 100%;
+  overflow: hidden;
+  /* Isolate width animation reflows so typing never triggers page-wide layout shifts during scroll */
+  contain: layout style;
   /* Fluid scaling: fits on one line even at 320px */
   font-size: clamp(1rem, 3.8vw, 4.5rem);
 }
@@ -369,8 +372,7 @@
   margin-top: clamp(0.5rem, 2vw, 2rem);
   border-top: 1px solid rgba(255,255,255,0.12);
   border-bottom: 1px solid rgba(255,255,255,0.12);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(10, 17, 34, 0.28);
 }
 
 @media (min-width: 640px) {
@@ -382,6 +384,9 @@
 @media (min-width: 768px) {
   .hero-services {
     padding: calc(var(--space-16) + 1rem) 0 var(--space-16);
+    background: transparent;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 }
 
@@ -482,32 +487,39 @@
 
 /* Premium Glassmorphism Card — Enhanced proportions */
 .hero-services__card {
-  background: rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-xl);
   padding: var(--space-8);
   min-height: 100%;
-  transition: transform var(--duration-base) var(--ease-standard),
+  transition: opacity 0.6s var(--ease-out),
+              transform 0.6s var(--ease-out),
               background var(--duration-base) var(--ease-standard),
               border-color var(--duration-base) var(--ease-standard),
               box-shadow var(--duration-base) var(--ease-standard);
   opacity: 0;
-  transform: translateY(24px);
-  will-change: transform, opacity;
+  transform: translateY(20px);
 }
 
 .hero-services__card:nth-child(2) {
-  animation-delay: 0.12s;
+  transition-delay: 0.08s;
 }
 
 .hero-services__card:nth-child(3) {
-  animation-delay: 0.24s;
+  transition-delay: 0.16s;
 }
 
 .hero-services__card.is-visible {
-  animation: service-card-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .hero-services__card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
 }
 
 @media (max-width: 640px) {
@@ -530,17 +542,6 @@
 
   .hero-services__trust-item {
     font-size: 0.9rem;
-  }
-}
-
-@keyframes service-card-enter {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -972,12 +973,12 @@
   transform: translateX(3px);
 }
 
-/* Scroll-based reveal animation */
+/* Scroll-based reveal animation — smooth deceleration without spring overshoot */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 1s var(--ease-spring),
-              transform 1s var(--ease-spring);
+  transform: translateY(20px);
+  transition: opacity 0.65s var(--ease-out),
+              transform 0.65s var(--ease-out);
 }
 
 .reveal-on-scroll.is-visible {
@@ -985,9 +986,9 @@
   transform: translateY(0);
 }
 
-.reveal-on-scroll:nth-child(2) { transition-delay: 0.15s; }
-.reveal-on-scroll:nth-child(3) { transition-delay: 0.3s; }
-.reveal-on-scroll:nth-child(4) { transition-delay: 0.45s; }
+.reveal-on-scroll:nth-child(2) { transition-delay: 0.08s; }
+.reveal-on-scroll:nth-child(3) { transition-delay: 0.16s; }
+.reveal-on-scroll:nth-child(4) { transition-delay: 0.24s; }
 
 /* ==========================================================================
    Completed Projects Section
@@ -1021,6 +1022,12 @@
   text-align: center;
   max-width: 760px;
   margin-inline: auto;
+}
+
+.completed-projects__loading {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
 }
 
 .completed-projects__label {
@@ -1546,6 +1553,24 @@
 }
 
 @media (max-width: 767px) {
+  /* Reduce mobile GPU compositing overhead during touch scroll */
+  .cac-section::before,
+  .cac-section::after {
+    animation: none;
+  }
+
+  .cac-section__container {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .cac-section__badge {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   .mission-vision__header {
     margin-bottom: var(--space-8);
   }

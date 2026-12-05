@@ -602,20 +602,15 @@
 
       if (revealElements.length > 0 && 'IntersectionObserver' in window) {
         const revealObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry, index) => {
+          entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              if (entry.target.classList.contains('hero-services__card')) {
-                const delay = Math.min(index * 80, 240);
-                window.setTimeout(() => entry.target.classList.add('is-visible'), delay);
-              } else {
-                entry.target.classList.add('is-visible');
-              }
+              entry.target.classList.add('is-visible');
               revealObserver.unobserve(entry.target);
             }
           });
         }, {
-          threshold: 0.15,
-          rootMargin: '0px 0px -40px 0px'
+          threshold: 0.12,
+          rootMargin: '0px 0px -32px 0px'
         });
 
         revealElements.forEach(el => revealObserver.observe(el));
