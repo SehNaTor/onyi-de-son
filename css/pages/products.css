@@ -675,6 +675,16 @@
   backdrop-filter: blur(12px);
 }
 
+@media (max-width: 767px) {
+  /* Reduce nested mobile GPU blur compositing overhead during scroll */
+  .product-panel,
+  .carport-showcase__media-shell,
+  .carport-standalone__panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 
 /* ==========================================================================
    Featured Products Section (Lighter gradient — outside hero)

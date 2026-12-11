@@ -54,16 +54,16 @@ export function initServicesPage() {
         if (currentIndex === totalOriginalSlides) {
           // Wait for the transition to finish (matches the 0.8s CSS transition time)
           setTimeout(() => {
-            // Disable transition and instantly snap back to the original first slide
+            // Disable transition and instantly snap back to the original first slide without forcing sync reflow
             wrapper.classList.add('no-transition');
             currentIndex = 0;
             wrapper.style.transform = `translateX(0)`;
-            
-            // Force a reflow so the browser applies the transform instantly
-            wrapper.offsetHeight; // trigger reflow
-            
-            // Re-enable transition for the next slide animation
-            wrapper.classList.remove('no-transition');
+
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                wrapper.classList.remove('no-transition');
+              });
+            });
           }, 800);
         }
       }, 4000); // 4 seconds interval

@@ -805,3 +805,12 @@
 .value-item.reveal-on-scroll:nth-child(3) {
   transition-delay: 0.2s;
 }
+
+@media (max-width: 767px) {
+  /* Reduce mobile GPU blur compositing overhead during scroll */
+  .stat-card,
+  .quality-box {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

@@ -22,18 +22,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/*
- * Smooth scrolling only during focus-based navigation when Lenis is NOT active.
- * When Lenis is active (html.lenis), force scroll-behavior: auto so native CSS
- * smooth scrolling never fights Lenis's requestAnimationFrame interpolation.
- */
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.lenis):focus-within {
-    scroll-behavior: smooth;
-  }
-}
-
-/* Official Lenis container & state rules */
+/* Official Lenis container & state rules (anchor smoothing handled by navbar.js) */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -699,32 +688,6 @@ textarea::placeholder {
    Any specific breakpoint utility overrides should be placed here,
    but layout shifts are handled fluidly or via min-width queries locally.
 */
-
-
-/* ==========================================================
-   LENIS SMOOTH SCROLL INTEGRATION
-========================================================== */
-/*
- * Lenis overrides native scroll-behavior and manages smooth scrolling
- * via requestAnimationFrame. These styles prevent conflicts between
- * Lenis and the browser's native scroll-behavior implementation.
- */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
 
 
 /* ==========================================================

@@ -378,8 +378,8 @@
    ========================================================================== */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s var(--ease-spring), transform 0.8s var(--ease-spring);
+  transform: translateY(20px);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
 }
 
 .reveal-on-scroll.is-visible {

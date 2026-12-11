@@ -115,10 +115,12 @@
 
   <div data-site-footer></div>
 
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script type="module">
     import Navbar from './js/components/navbar.js';
     import { SiteFooter } from './js/components/site-footer.js';
     import { initContactPage } from './js/pages/contact.js';
+    import { initLenis } from './js/components/lenis.js';
 
     document.addEventListener('DOMContentLoaded', () => {
       try {
@@ -131,6 +133,12 @@
         new SiteFooter();
       } catch (error) {
         console.error('SiteFooter Initialization Error:', error);
+      }
+
+      try {
+        initLenis();
+      } catch (error) {
+        console.warn('Lenis Initialization Warning:', error);
       }
 
       try {
