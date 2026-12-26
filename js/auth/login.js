@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     if (!emailCheck.isValid) {
       emailInput.classList.add('is-invalid');
-      emailError.textContent = 'Enter your email above to reset password.';
+      emailError.textContent = 'Enter your email above to reset your password.';
       emailInput.focus();
       return;
     }

@@ -137,7 +137,7 @@ export const ProjectsController = {
         <div class="form-group" style="margin-top: 0.5rem;">
           <label class="checkbox-label">
             <input type="checkbox" id="featured" ${item?.featured ? 'checked' : ''}>
-            Feature this project on the homepage/highlights
+            Feature this project on the homepage and in highlights
           </label>
         </div>
         

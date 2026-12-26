@@ -33,10 +33,10 @@ class Navbar {
         <div class="container nav">
           
           <!-- Brand Logo -->
-          <a href="index.html" class="nav__brand focus-ring" aria-label="Onyii Deson Global Tarpaulin - Home">
+          <a href="index.html" class="nav__brand focus-ring" aria-label="Onyii De Son Global Tarpaulin - Home">
             <img src="./assets/onyii-logo.png" alt="Onyii De Son Logo" class="nav__brand-logo" width="44" height="44">
             <span class="nav__brand-text">
-              <span class="nav__brand-primary">Onyii De son <span>Global Tarpaulin </span> </span>
+              <span class="nav__brand-primary">Onyii De Son <span>Global Tarpaulin</span></span>
             </span>
           </a>
 
@@ -88,10 +88,10 @@ class Navbar {
       <!-- Mobile Off-Canvas Menu -->
       <nav class="nav__mobile-menu" id="mobile-menu" aria-label="Mobile Navigation" data-navbar="mobile-menu">
         <div class="nav__mobile-header">
-          <a href="index.html" class="nav__brand focus-ring" aria-label="Onyii Deson Global Tarpaulin - Home">
+          <a href="index.html" class="nav__brand focus-ring" aria-label="Onyii De Son Global Tarpaulin - Home">
             <img src="./assets/onyii-logo.png" alt="Onyii De Son Logo" class="nav__brand-logo" width="44" height="44">
             <span class="nav__brand-text">
-              <span class="nav__brand-primary">Onyii Deson</span>
+              <span class="nav__brand-primary">Onyii De Son</span>
             </span>
           </a>
           <button class="nav__mobile-close focus-ring" aria-label="Close menu" data-navbar="mobile-close">

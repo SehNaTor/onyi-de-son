@@ -22,7 +22,7 @@ export const BlogController = {
               </tr>
             </thead>
             <tbody id="blog-tbody">
-              <tr><td colspan="5" class="text-center" style="padding: 2rem;">Loading blogs...</td></tr>
+              <tr><td colspan="5" class="text-center" style="padding: 2rem;">Loading blog posts...</td></tr>
             </tbody>
           </table>
         </div>
@@ -128,7 +128,7 @@ export const BlogController = {
 
         <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
           <input type="checkbox" id="blog-is-published" ${blog?.is_published ? 'checked' : ''}>
-          <label for="blog-is-published" style="margin: 0; cursor: pointer; font-weight: 500;">Publish Post immediately</label>
+          <label for="blog-is-published" style="margin: 0; cursor: pointer; font-weight: 500;">Publish post immediately</label>
         </div>
         
         <div class="modal-actions">
