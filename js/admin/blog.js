@@ -6,6 +6,25 @@ import { renderMedia } from '../utils/media.js';
 let currentBlogs = [];
 let currentEditId = null;
 
+function slugify(value) {
+  return value
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
 export const BlogController = {
   async renderView(container) {
     container.innerHTML = `
@@ -79,7 +98,10 @@ export const BlogController = {
         <td>
           ${blog.image_url ? renderMedia({ image_url: blog.image_url, media_type: 'image' }, 'table-thumbnail') : '<span class="badge badge-muted">No Image</span>'}
         </td>
-        <td><strong>${blog.title}</strong></td>
+        <td>
+          <strong>${escapeHTML(blog.title)}</strong>
+          <small style="display: block; color: var(--admin-text-muted);">${escapeHTML(blog.slug || '')}</small>
+        </td>
         <td>
           <span class="badge ${blog.is_published ? 'badge-success' : 'badge-muted'}">
             ${blog.is_published ? 'Published' : 'Draft'}
@@ -107,13 +129,24 @@ export const BlogController = {
   showForm(id = null) {
     currentEditId = id;
     const blog = id ? currentBlogs.find(b => b.id === id) : null;
+    const slug = blog?.slug || slugify(blog?.title || '');
+    const slugLocked = Boolean(blog?.is_published);
     
     const modalBody = document.getElementById('modal-body');
     modalBody.innerHTML = `
       <form id="blog-form">
         <div class="form-group">
           <label class="form-label" for="blog-title">Title *</label>
-          <input type="text" id="blog-title" class="form-control" value="${blog?.title || ''}" placeholder="Post Title" required>
+          <input type="text" id="blog-title" class="form-control" value="${escapeHTML(blog?.title || '')}" placeholder="Post title" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="blog-slug">URL slug *</label>
+          <input type="text" id="blog-slug" class="form-control" value="${escapeHTML(slug)}" maxlength="120"
+            pattern="[a-z0-9]+(-[a-z0-9]+)*" aria-describedby="blog-slug-help" required ${slugLocked ? 'readonly' : ''}>
+          <small id="blog-slug-help" style="display: block; color: var(--admin-text-muted);">
+            Used in the article URL. Published slugs are locked to preserve existing links.
+          </small>
         </div>
         
         <div class="form-group">
@@ -123,7 +156,25 @@ export const BlogController = {
         
         <div class="form-group">
           <label class="form-label" for="blog-content">Content *</label>
-          <textarea id="blog-content" class="form-control" rows="8" placeholder="Write your post content here..." required>${blog?.content || ''}</textarea>
+          <textarea id="blog-content" class="form-control" rows="8" placeholder="Write your post content here..." required>${escapeHTML(blog?.content || '')}</textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="blog-excerpt">Excerpt</label>
+          <textarea id="blog-excerpt" class="form-control" rows="3" maxlength="300"
+            placeholder="A short summary for the blog listing.">${escapeHTML(blog?.excerpt || '')}</textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="blog-meta-title">SEO title</label>
+          <input type="text" id="blog-meta-title" class="form-control" maxlength="120"
+            value="${escapeHTML(blog?.meta_title || '')}" placeholder="Defaults to the post title and site name">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="blog-meta-description">Meta description</label>
+          <textarea id="blog-meta-description" class="form-control" rows="3" maxlength="300"
+            placeholder="A concise, accurate summary of this article.">${escapeHTML(blog?.meta_description || '')}</textarea>
         </div>
 
         <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
@@ -140,6 +191,17 @@ export const BlogController = {
 
     UI.openModal('admin-modal', id ? 'Edit Blog Post' : 'Create Blog Post');
 
+    const titleInput = document.getElementById('blog-title');
+    const slugInput = document.getElementById('blog-slug');
+    let slugManuallyEdited = Boolean(blog?.slug);
+
+    titleInput.addEventListener('input', () => {
+      if (!id && !slugManuallyEdited) slugInput.value = slugify(titleInput.value);
+    });
+    slugInput.addEventListener('input', () => {
+      slugManuallyEdited = true;
+    });
+
     // Initialize Media Uploader
     const uploader = new MediaUploader('blog-media-uploader', {
       defaultMedia: blog?.image_url || null,
@@ -154,10 +216,20 @@ export const BlogController = {
       
       const title = document.getElementById('blog-title').value.trim();
       const content = document.getElementById('blog-content').value.trim();
+      const slug = slugInput.value.trim();
+      const excerpt = document.getElementById('blog-excerpt').value.trim();
+      const metaTitle = document.getElementById('blog-meta-title').value.trim();
+      const metaDescription = document.getElementById('blog-meta-description').value.trim();
       const is_published = document.getElementById('blog-is-published').checked;
       
       if (!title || !content) {
         UI.showToast('Title and content are required.', 'error');
+        return;
+      }
+
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+        UI.showToast('Enter a valid URL slug using lowercase letters, numbers, and hyphens.', 'error');
+        slugInput.focus();
         return;
       }
 
@@ -171,7 +243,12 @@ export const BlogController = {
         
         const payload = {
           title,
+          slug,
           content,
+          excerpt: excerpt || null,
+          meta_title: metaTitle || null,
+          meta_description: metaDescription || null,
+          updated_at: new Date().toISOString(),
           image_url: media?.url || null,
           is_published,
           // Set published_at if publishing for the first time, else leave alone.
@@ -181,7 +258,6 @@ export const BlogController = {
 
         if (currentEditId) {
           payload.id = currentEditId;
-          payload.updated_at = new Date().toISOString();
         }
 
         const { error } = await API.saveBlog(payload);
@@ -192,7 +268,10 @@ export const BlogController = {
         await this.loadData();
       } catch (err) {
         console.error(err);
-        UI.showToast('Failed to save post.', 'error');
+        UI.showToast(
+          err?.code === '23505' ? 'That URL slug is already in use.' : 'Failed to save post.',
+          'error'
+        );
       } finally {
         btnSave.disabled = false;
         btnSave.textContent = originalText;

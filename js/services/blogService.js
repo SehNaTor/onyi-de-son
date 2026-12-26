@@ -9,13 +9,21 @@ export const BlogService = {
     try {
       const { data, error } = await supabase
         .from('blogs')
-        .select('id, title, content, image_url, published_at')
+        .select('id, title, slug, excerpt, content, image_url, published_at')
         .eq('is_published', true)
         .order('published_at', { ascending: false });
 
       if (error) {
         console.error('Supabase error fetching blogs:', error);
         throw error;
+      }
+
+      if (!Array.isArray(data) || data.some(post =>
+        typeof post.title !== 'string' ||
+        !post.title.trim() ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug || '')
+      )) {
+        throw new Error('Published blog posts must have a title and a valid URL slug.');
       }
 
       return { data, error: null };

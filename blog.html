@@ -21,6 +21,17 @@
   <meta name="description"
     content="Learn how to choose quality tarpaulin for domestic and industrial use. Explore manufacturer information, practical tips, and updates from Onyii De Son of Grace, your trusted supplier of quality tarpaulin materials in Lagos, Nigeria, and across West Africa.">
   <link rel="canonical" href="https://www.onyiideson.com/blog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tarpaulin Quality Guide | Onyii De Son of Grace Global Tarpaulin">
+  <meta property="og:description"
+    content="Practical guides and industry insights on tarpaulin, PVC flex, and upholstery materials.">
+  <meta property="og:url" content="https://www.onyiideson.com/blog.html">
+  <meta property="og:image" content="https://www.onyiideson.com/assets/social-share-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tarpaulin Quality Guide | Onyii De Son">
+  <meta name="twitter:description"
+    content="Practical guides and industry insights on tarpaulin, PVC flex, and upholstery materials.">
+  <meta name="twitter:image" content="https://www.onyiideson.com/assets/social-share-image.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,8 +69,13 @@
     </header>
 
     <!-- Blog Content Grid -->
-    <section class="blog-content section-padding">
+    <section class="blog-content section-padding" aria-labelledby="blog-content-title">
       <div class="container">
+        <header class="blog-content__header reveal-on-scroll">
+          <span class="eyebrow">From the field</span>
+          <h2 id="blog-content-title">Ideas for choosing materials with confidence</h2>
+          <p>Practical guidance and fresh perspectives for your next project.</p>
+        </header>
         <!-- Render Target for Blog Cards -->
         <div id="blog-grid" class="blog-grid">
           <!-- Skeletons loaded by JS initially -->
@@ -81,15 +97,13 @@
   </main>
 
   <!-- Footer -->
-  <div data-footer-root></div>
+  <div data-site-footer></div>
 
   <!-- JavaScript Modules -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <!-- Components -->
   <script type="module">
-    import CONFIG from './js/config.js';
     import Navbar from './js/components/navbar.js';
     import { SiteFooter } from './js/components/site-footer.js';
     import { initLenis } from './js/components/lenis.js';

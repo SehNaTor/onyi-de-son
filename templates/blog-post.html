@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/">
+  <title>{{meta_title}}</title>
+  <meta name="description" content="{{meta_description}}">
+  <link rel="canonical" href="{{canonical_url}}">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a2a5e">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Onyii De Son Global Tarpaulin">
+  <meta property="og:title" content="{{meta_title}}">
+  <meta property="og:description" content="{{meta_description}}">
+  <meta property="og:url" content="{{canonical_url}}">
+  <meta property="og:image" content="{{image_url}}">
+  <meta property="og:image:alt" content="{{image_alt}}">
+  {{article_dates}}
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{meta_title}}">
+  <meta name="twitter:description" content="{{meta_description}}">
+  <meta name="twitter:image" content="{{image_url}}">
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/pages/blog-post.css">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WTW7E0R0ML"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-WTW7E0R0ML');
+  </script>
+
+  <script type="application/ld+json">{{json_ld}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div data-navbar-root></div>
+  </header>
+
+  <main class="blog-post-page main-container pt-nav">
+    <nav class="blog-post__breadcrumbs container" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog.html">Insights</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{breadcrumb_title}}</span>
+    </nav>
+
+    <article class="blog-post container">
+      <header class="blog-post__header">
+        <p class="blog-post__eyebrow">Insights &amp; Updates</p>
+        <h1 class="blog-post__title">{{title}}</h1>
+        {{date_markup}}
+        {{excerpt_markup}}
+      </header>
+
+{{image_markup}}
+
+      <div class="blog-post__content">
+        {{article_content}}
+      </div>
+
+      <footer class="blog-post__footer">
+        <p>Written by Onyii De Son of Grace Global Tarpaulin</p>
+        <a class="blog-post__back-link" href="/blog.html">Back to all articles</a>
+      </footer>
+    </article>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script type="module">
+    import Navbar from '/js/components/navbar.js';
+    import { SiteFooter } from '/js/components/site-footer.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      new Navbar();
+      new SiteFooter();
+    });
+  </script>
+</body>
+</html>

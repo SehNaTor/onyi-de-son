@@ -17,6 +17,7 @@
 
 html {
   font-size: 100%;
+  overflow-x: clip;
   /* Fallback for older browsers */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
