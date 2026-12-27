@@ -101,6 +101,7 @@ export const BlogController = {
         <td>
           <strong>${escapeHTML(blog.title)}</strong>
           <small style="display: block; color: var(--admin-text-muted);">${escapeHTML(blog.slug || '')}</small>
+          ${blog.is_featured ? '<span class="badge badge-success">Featured on homepage</span>' : ''}
         </td>
         <td>
           <span class="badge ${blog.is_published ? 'badge-success' : 'badge-muted'}">
@@ -181,6 +182,16 @@ export const BlogController = {
           <input type="checkbox" id="blog-is-published" ${blog?.is_published ? 'checked' : ''}>
           <label for="blog-is-published" style="margin: 0; cursor: pointer; font-weight: 500;">Publish post immediately</label>
         </div>
+
+        <div class="form-group" style="display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 1rem;">
+          <input type="checkbox" id="blog-is-featured" ${blog?.is_featured ? 'checked' : ''}>
+          <div>
+            <label for="blog-is-featured" style="margin: 0; cursor: pointer; font-weight: 500;">Feature on homepage</label>
+            <small style="display: block; color: var(--admin-text-muted);">
+              Featured published posts appear before recent posts, with up to three articles shown.
+            </small>
+          </div>
+        </div>
         
         <div class="modal-actions">
           <button type="button" class="btn-outline" id="btn-cancel-form">Cancel</button>
@@ -221,6 +232,7 @@ export const BlogController = {
       const metaTitle = document.getElementById('blog-meta-title').value.trim();
       const metaDescription = document.getElementById('blog-meta-description').value.trim();
       const is_published = document.getElementById('blog-is-published').checked;
+      const is_featured = document.getElementById('blog-is-featured').checked;
       
       if (!title || !content) {
         UI.showToast('Title and content are required.', 'error');
@@ -251,6 +263,7 @@ export const BlogController = {
           updated_at: new Date().toISOString(),
           image_url: media?.url || null,
           is_published,
+          is_featured,
           // Set published_at if publishing for the first time, else leave alone.
           // In a real app we might allow editing the exact date.
           published_at: is_published && (!blog || !blog.published_at) ? new Date().toISOString() : (blog?.published_at || null)

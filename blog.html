@@ -55,31 +55,43 @@
     <div data-navbar-root></div>
   </header>
 
-  <main class="main-container pt-nav" id="main-content" style="padding-inline: 0;">
+  <main class="main-container pt-nav" id="main-content">
 
     <!-- Hero Section -->
-    <header class="blog-hero section-padding">
-      <div class="container reveal-on-scroll">
-        <span class="eyebrow">Insights & Updates</span>
-        <h1 class="blog-hero__title">Tarpaulin Buying Guide, PVC Flex Tips, and Material Advice</h1>
-        <p class="blog-hero__desc">Discover expert guides, practical tips, and industry insights on tarpaulin, PVC flex,
-          and upholstery materials. Learn how to choose quality materials, understand their uses, and make informed
-          buying decisions with Onyii De Son.</p>
+    <section class="blog-hero" aria-labelledby="blog-page-title">
+      <div class="container">
+        <div class="blog-hero__content">
+          <header>
+            <span class="eyebrow">Insights &amp; Updates</span>
+            <h1 id="blog-page-title" class="blog-hero__title">Tarpaulin Buying Guides, PVC Flex Tips &amp; Material Advice</h1>
+            <p class="blog-hero__desc">
+              Clear, practical guidance to help you compare materials, understand their applications, and choose the
+              right solution for your project.
+            </p>
+          </header>
+          <a class="blog-hero__action focus-ring" href="#blog-content-title">
+            Explore the latest articles
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <path d="m19 12-7 7-7-7"></path>
+            </svg>
+          </a>
+        </div>
       </div>
-    </header>
+    </section>
 
     <!-- Blog Content Grid -->
     <section class="blog-content section-padding" aria-labelledby="blog-content-title">
       <div class="container">
-        <header class="blog-content__header reveal-on-scroll">
-          <span class="eyebrow">From the field</span>
-          <h2 id="blog-content-title">Ideas for choosing materials with confidence</h2>
-          <p>Practical guidance and fresh perspectives for your next project.</p>
+        <header class="blog-content__header">
+          <div>
+            <span class="eyebrow">From the journal</span>
+            <h2 id="blog-content-title">Advice for choosing and using your materials</h2>
+          </div>
+          <p>Browse product explainers, buying advice, and practical tips from the Onyii De Son team.</p>
         </header>
-        <!-- Render Target for Blog Cards -->
-        <div id="blog-grid" class="blog-grid">
-          <!-- Skeletons loaded by JS initially -->
-        </div>
+        <div id="blog-grid" class="blog-grid"></div>
       </div>
     </section>
 
