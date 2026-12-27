@@ -95,13 +95,22 @@
 
   <div data-site-footer></div>
 
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
   <script type="module">
     import Navbar from '/js/components/navbar.js';
     import { SiteFooter } from '/js/components/site-footer.js';
+    import { initLenis } from '/js/components/lenis.js';
 
     document.addEventListener('DOMContentLoaded', () => {
       new Navbar();
       new SiteFooter();
+
+      try {
+        initLenis();
+      } catch (error) {
+        console.warn('Lenis Initialization Warning:', error);
+      }
     });
   </script>
 </body>
