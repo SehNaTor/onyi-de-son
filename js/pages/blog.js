@@ -80,9 +80,9 @@ class BlogPageController {
   renderPosts(posts) {
     const cards = document.createDocumentFragment();
 
-    posts.forEach((post) => {
+    posts.forEach((post, index) => {
       const card = document.createElement('article');
-      card.className = 'blog-card reveal-on-scroll';
+      card.className = `blog-card reveal-on-scroll${index === 0 ? ' blog-card--featured' : ''}`;
 
       const imageUrl = this.getSafeImageUrl(post.image_url);
       if (imageUrl) {
@@ -93,7 +93,9 @@ class BlogPageController {
         image.className = 'blog-card__image';
         image.src = imageUrl;
         image.alt = post.title;
-        image.loading = 'lazy';
+        image.loading = index === 0 ? 'eager' : 'lazy';
+        image.decoding = 'async';
+        if (index === 0) image.fetchPriority = 'high';
         image.addEventListener('error', () => {
           imageWrapper.remove();
           card.classList.add('blog-card--no-image');
@@ -107,8 +109,18 @@ class BlogPageController {
       const content = document.createElement('div');
       content.className = 'blog-card__content';
 
+      const metadata = document.createElement('div');
+      metadata.className = 'blog-card__meta';
+      if (index === 0) {
+        const badge = document.createElement('span');
+        badge.className = 'blog-card__badge';
+        badge.textContent = 'Latest article';
+        metadata.append(badge);
+      }
+
       const date = this.createDate(post.published_at);
-      if (date) content.append(date);
+      if (date) metadata.append(date);
+      if (metadata.childElementCount) content.append(metadata);
 
       const title = document.createElement('h2');
       title.className = 'blog-card__title';
